@@ -39,6 +39,7 @@ def solve(n, grid, ineq):
 
     rows = [[r * n + c for c in range(n)] for r in range(n)]
     cols = [[r * n + c for r in range(n)] for c in range(n)]
+    groups_all = rows + cols
 
     def low(m):
         return (m & -m).bit_length() - 1
@@ -99,7 +100,7 @@ def solve(n, grid, ineq):
                             inq[j] = True
                             q.append(j)
         # hidden singles: a value with one home in a row or column
-        for group in rows + cols:
+        for group in groups_all:
             once = 0
             twice = 0
             for i in group:
